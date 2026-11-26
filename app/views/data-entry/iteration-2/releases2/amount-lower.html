@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  The total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium'] }} is significantly lower than your last report - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        The total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium2'] }} is significantly lower than your last report
+      </h1>
+      <p>In your 2024 report, you said the total amount released was 
+        {% if ( data["releaseMedium"] == "air") %}
+          64,016.52kg.
+        {% else %}
+          146.25kg.
+        {% endif %}
+      </p>
+      <p>For 2025, you've entered {{ data['pollutantAmount2'] | formatNumber }}kg</p>
+
+      <form class="form" action="/lower-amount" method="post">
+        {% set lowerReason %}
+          {{ govukTextarea({
+            id: "reason-lower",
+            name: "reasonLower2",
+            label: {
+              text: "Enter an explanation for the significant decrease",
+              classes: "govuk-label--s"
+            }
+          }) }}
+          {% endset -%}
+        {{ govukRadios({
+          name: "lowerAmount2",
+          fieldset: {
+            legend: {
+              text: "Are you sure this amount is correct?",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "correct",
+              text: "Yes, it is correct",
+              conditional: {
+                html: lowerReason
+              }
+            },
+            {
+              value: "incorrect",
+              text: "No, I need to change the amount"
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

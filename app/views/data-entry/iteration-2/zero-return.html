@@ -1,0 +1,57 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Did this facility produce any pollutants or waste that need to be reported for PRTR? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+
+      <form class="form" action="/zeroConfirm" method="post">
+        {{ govukRadios({
+          name: "zeroReturn",
+          fieldset: {
+            legend: {
+              text: "Did this facility produce any pollutants or waste in 2025 that need to be reported for PRTR?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },hint: {
+            text: "You can submit a zero return if the facility has no pollutant releases, pollutant transfers or waste transfers that need to be reported for PRTR."
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes, I need to report data for pollutants or waste"
+            },
+            {
+              value: "no",
+              text: "No, I need to submit a zero return",
+              hint: {
+                text: "Your Regulator will be notified that you have submitted a zero return"
+              }
+            }
+          ]
+        }) }}
+        
+
+        {{ govukButton({
+          text: "Confirm"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

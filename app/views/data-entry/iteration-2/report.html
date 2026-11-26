@@ -1,0 +1,325 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }} report for 2025 – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }} report for 2025
+      </h1>
+
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Pollutant releases
+          </h2>
+          <div class="govuk-summary-card__actions">
+            {% if ( data["releaseAdded"] == "yes") and ( data["release2Added"] == "yes") %}
+              <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> pollutant releases</span></a>
+            {% elif ( data["releaseAdded"] == "yes") %}
+              <a class="govuk-link" href="releases2/medium">Add<span class="govuk-visually-hidden"> pollutant releases</span></a>
+            {% else %}
+              <a class="govuk-link" href="releases/medium">Add<span class="govuk-visually-hidden"> pollutant releases</span></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="govuk-summary-card__content">
+          {% if ( data["releaseAdded"] == "yes") or ( data["release2Added"] == "yes") %}
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Pollutant releases already added</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header" style="width:30%;">Release type</th>
+                    <th scope="col" class="govuk-table__header">Pollutant</th>
+                    <th scope="col" class="govuk-table__header govuk-!-text-align-right" style="width:30%;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  {% if ( data["releaseAdded"] == "yes") %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        {% if ( data["releaseMedium"] == "air") %}
+                          Released to air
+                        {% elseif ( data["releaseMedium"] == "water") %}
+                          Released to water
+                        {% elseif ( data["releaseMedium"] == "land") %}
+                          Released to land
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {{ data['pollutant'] | capitalize }}
+                      </td>
+                      <td class="govuk-table__cell govuk-!-text-align-right">
+                        <ul class="govuk-summary-list__actions-list">
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="releases/check-answers.html">Change<span class="govuk-visually-hidden"> {{ data['pollutant'] }} release details</span></a>
+                          </li>
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> {{ data['pollutant'] }} release</span></a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  {% endif %}
+                  {% if ( data["release2Added"] == "yes") %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        {% if ( data["releaseMedium2"] == "air") %}
+                          Released to air
+                        {% elseif ( data["releaseMedium2"] == "water") %}
+                          Released to water
+                        {% elseif ( data["releaseMedium2"] == "land") %}
+                          Released to land
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {{ data['pollutant2'] | capitalize }}
+                      </td>
+                      <td class="govuk-table__cell govuk-!-text-align-right">
+                        <ul class="govuk-summary-list__actions-list">
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="releases2/check-answers.html">Change<span class="govuk-visually-hidden"> {{ data['pollutant2'] }} release details</span></a>
+                          </li>
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> {{ data['pollutant2'] }} release</span></a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            {% else %}
+              <p class="govuk-!-margin-bottom-0">  
+                You have not added any pollutant releases
+              </p>
+            {% endif %}
+        </div>
+      </div>
+      
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Pollutant transfers to wastewater
+          </h2>
+          <div class="govuk-summary-card__actions">
+            {% if ( data["transferAdded"] == "yes") and ( data["transfer2Added"] == "yes") %}
+              <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> pollutant transfers to wastewater</span></a>
+            {% elif ( data["transferAdded"] == "yes") %}
+              <a class="govuk-link" href="transfers2/enter-pollutant">Add<span class="govuk-visually-hidden"> pollutant transfers to wastewater</span></a>
+            {% else %}
+              <a class="govuk-link" href="transfers/enter-pollutant">Add<span class="govuk-visually-hidden"> pollutant transfers to wastewater</span></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="govuk-summary-card__content">
+          {% if ( data["transferAdded"] == "yes") or ( data["transfer2Added"] == "yes") %}
+            <dl class="govuk-summary-list">
+              {% if ( data["transferAdded"] == "yes") %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">
+                    {{ data['pollutantTransfer'] | capitalize }}
+                  </dt>
+                  <dd class="govuk-summary-list__actions">
+                    <ul class="govuk-summary-list__actions-list">
+                      <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="transfers/check-answers.html">Change<span class="govuk-visually-hidden"> {{ data['pollutant'] }} transfer details</span></a>
+                      </li>
+                      <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> {{ data['pollutant'] }} transfer</span></a>
+                      </li>
+                    </ul>
+                  </dd>
+                </div>
+              {% endif %}
+              {% if ( data["transfer2Added"] == "yes") %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">
+                    {{ data['pollutantTransfer2'] | capitalize }}
+                  </dt>
+                  <dd class="govuk-summary-list__actions">
+                    <ul class="govuk-summary-list__actions-list">
+                      <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="transfers2/check-answers.html">Change<span class="govuk-visually-hidden"> {{ data['pollutantTransfer2'] }} transfer details</span></a>
+                      </li>
+                      <li class="govuk-summary-list__actions-list-item">
+                        <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> {{ data['pollutantTransfer2'] }} transfer</span></a>
+                      </li>
+                    </ul>
+                  </dd>
+                </div>
+              {% endif %}
+            </dl>   
+          {% else %}
+            <p class="govuk-!-margin-bottom-0">
+              You have not added any pollutant transfers to wastewater
+            </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Waste transfers
+          </h2>
+          <div class="govuk-summary-card__actions">
+            
+            {% if ( data["wasteAdded"] == "yes") and ( data["waste2Added"] == "yes") %}
+              <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> waste transfers</span></a>
+            {% elif ( data["wasteAdded"] == "yes") %}
+              <a class="govuk-link" href="waste2/type">Add<span class="govuk-visually-hidden"> waste transfers</span></a>
+            {% else %} 
+              <a class="govuk-link" href="waste/type">Add<span class="govuk-visually-hidden"> waste transfers</span></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="govuk-summary-card__content">
+          {% if ( data["wasteAdded"] == "yes") or ( data["waste2Added"] == "yes") %}
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Waste transfers already added</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Treatment</th>
+                    <th scope="col" class="govuk-table__header">Amount</th>
+                    <th scope="col" class="govuk-table__header govuk-!-text-align-right" style="width:30%;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  {% if ( data["wasteAdded"] == "yes") %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        {% if ( data["wasteType"] == "Hazardous") %}
+                          Hazardous
+                        {% elseif ( data["wasteType"] == "Non-hazardous") %}
+                          Non-hazardous
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {{ data['wasteTreatment'] | capitalize }}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {% if ( data["wasteAmount"] ) %}
+                          {{ data['wasteAmount'] | formatNumber }} tonnes
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell govuk-!-text-align-right">
+                        <ul class="govuk-summary-list__actions-list">
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="waste/check-answers.html">Change<span class="govuk-visually-hidden">  details</span></a>
+                          </li>
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> waste transfer</span></a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  {% endif %}
+                  {% if ( data["waste2Added"] == "yes") %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        {% if ( data["wasteType2"] == "Hazardous") %}
+                          Hazardous
+                        {% elseif ( data["wasteType2"] == "Non-hazardous") %}
+                          Non-hazardous
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {{ data['wasteTreatment2'] | capitalize }}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {% if ( data["wasteAmount2"] ) %}
+                          {{ data['wasteAmount2'] | formatNumber }} tonnes
+                        {% endif %}
+                      </td>
+                      <td class="govuk-table__cell govuk-!-text-align-right">
+                        <ul class="govuk-summary-list__actions-list">
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="waste2/check-answers.html">Change<span class="govuk-visually-hidden">  details</span></a>
+                          </li>
+                          <li class="govuk-summary-list__actions-list-item">
+                            <a class="govuk-link" href="remove.html">Remove<span class="govuk-visually-hidden"> waste transfer</span></a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            {% else %}
+              <p class="govuk-!-margin-bottom-0">
+                You have not added any waste transfers
+              </p>
+            {% endif %}
+        </div>
+      </div>
+      
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Request confidentiality
+          </h2>
+          {% if ( data["confAdded"] == "yes") %}
+
+          {% else %}
+            <div class="govuk-summary-card__actions">
+              {% if ( data["releaseAdded"] == "No") and ( data["transferAdded"] == "No") and ( data["wasteAdded"] == "No") %}
+                <a class="govuk-link" href="cannot-request-confidentiality.html">Create request<span class="govuk-visually-hidden"> for confidentiality</span></a>
+              {% else %}
+                <a class="govuk-link" href="confidentiality/request">Create request<span class="govuk-visually-hidden"> for confidentiality</span></a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="govuk-summary-card__content">
+          {% if ( data["confAdded"] == "yes") %}
+            <dl class="govuk-summary-list">
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                  Confidentiality requested
+                </dt>
+                <dd class="govuk-summary-list__actions">
+                  <ul class="govuk-summary-list__actions-list">
+                    <li class="govuk-summary-list__actions-list-item">
+                      <a class="govuk-link" href="confidentiality/check-answers.html">Change<span class="govuk-visually-hidden">  confidentiality request details</span></a>
+                    </li>
+                    <li class="govuk-summary-list__actions-list-item">
+                      <a class="govuk-link" href="confidentiality/remove">Remove<span class="govuk-visually-hidden"> confidentiality request</span></a>
+                    </li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>   
+            {% else %}
+              <p class="govuk-!-margin-bottom-0">
+                Confidentiality not requested
+              </p>
+            {% endif %}
+        </div>
+      </div>
+
+      {% call govukDetails({
+        summaryText: "I do not have any data to report"
+      }) %}
+        If the facility has no pollutant releases, pollutant transfers or waste transfers that need to be reported for PRTR, you can <a href="zero-return.html">submit a zero return instead</a>
+      {% endcall %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Submit",
+          href: "submit"
+        }) }}
+
+        <a class="govuk-link" href="facilities">Return to facilities</a>
+      </div>
+
+    </div>
+  </div>
+
+{% endblock %}
