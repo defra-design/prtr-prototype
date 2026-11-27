@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Did this facility produce any pollutants or waste that need to be reported for PRTR? – {{ serviceName }} – GOV.UK Prototype Kit
+  Did this facility produce any pollutants or waste that need to be reported? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -22,12 +22,10 @@
           name: "zeroReturn",
           fieldset: {
             legend: {
-              text: "Did this facility produce any pollutants or waste in 2025 that need to be reported for PRTR?",
+              text: "Did this facility produce any pollutants or waste that need to be reported?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--xl"
             }
-          },hint: {
-            text: "You can submit a zero return if the facility has no pollutant releases, pollutant transfers or waste transfers that need to be reported for PRTR."
           },
           items: [
             {
@@ -45,9 +43,12 @@
         }) }}
         
 
-        {{ govukButton({
-          text: "Confirm"
-        }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="facilities.html">Cancel</a>
+        </div>
 
       </form>
 

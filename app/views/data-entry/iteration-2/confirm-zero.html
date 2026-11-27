@@ -1,0 +1,59 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Submitting a zero return – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+      <h1 class="govuk-heading-xl">
+        Submitting a zero return
+      </h1>
+      <p>Only submit a zero return if the facility did not release or transfer listed pollutants or make off-site waste transfers.</p>
+      <p>You must report releases and transfers even if they are below reporting thresholds.</p>
+      <p>Your regulator will be notified if you submit a zero return.</p>
+      <form class="form" action="/zeroDecision" method="post">
+        {{ govukRadios({
+          name: "zeroConfirmIt",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to submit a zero return?",
+              isPageHeading: false,
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "Yes",
+              text: "Yes"
+            },
+            {
+              value: "No",
+              text: "No"
+            }
+          ]
+        }) }}
+        
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm"
+          }) }}
+          <a class="govuk-link" href="facilities.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

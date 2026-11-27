@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  What was the method of measurement? – {{ serviceName }} – GOV.UK Prototype Kit
+  Measured data – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -16,6 +16,8 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+      <h1 class="govuk-heading-xl">Measured data</h1>
+      <p><a href="https://www.gov.uk/guidance/uk-pollutant-release-and-transfer-register-prtr-data-sets#methods-for-obtaining-data" target="_blank">Read more about these data methods (opens in new tab)</a></p>
       <form class="form" action="check-answers" method="post">
         {% set designation %}
           {{ govukInput({
@@ -32,9 +34,9 @@
           name: "pollutantMethod",
           fieldset: {
             legend: {
-              html: "What was the method of measurement?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--xl"
+              html: "What measurement method did you use?",
+              isPageHeading: false,
+              classes: "govuk-fieldset__legend--m"
             }
           },
           items: [
