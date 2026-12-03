@@ -27,7 +27,7 @@
             }
           },
           hint: {
-            text: "You will no longer be able to report data for any facilities you select. Your regulator will need to tell Defra who is responsible for reporting data for them"
+            html: "<p>You will no longer be able to report data for any facilities you select.</p><p>Your regulator will need to tell Defra who is responsible for reporting data for them</p>"
           },
           items: [
             {
@@ -41,10 +41,12 @@
           ]
         }) }}
         
-
+      <div class="govuk-button-group">
         {{ govukButton({
-          text: "Confirm"
+          text: "Confirm and submit"
         }) }}
+        <a class="govuk-link" href="facilities.html">Cancel</a>
+      </div>
 
       </form>
 
