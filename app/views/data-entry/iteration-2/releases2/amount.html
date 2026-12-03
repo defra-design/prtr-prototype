@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  What was the total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium2'] }}? – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ data['pollutant2'] | capitalize }} released to {{ data['releaseMedium2'] }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -16,27 +16,52 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <form class="form" action="accidental" method="post">
+        <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+        <h1 class="govuk-heading-xl">
+          {{ data['pollutant2'] | capitalize }} released to {{ data['releaseMedium2'] }}
+        </h1>
+        <form class="form" action="/accidentalRelease2" method="post">
           <div class="govuk-form-group">
-            <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
-            <h1 class="govuk-label-wrapper">
-              <label class="govuk-label govuk-label--xl" for="pollutant-amount">
-                What was the total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium2'] }}?
-              </label>
-            </h1>
+            <label class="govuk-label govuk-label--m" for="pollutant-amount">
+              What was the total amount released?
+            </label>
             <div id="amount-hint" class="govuk-hint">
-              In your previous report, you told us the total amount released wastewater
-              {% if ( data["releaseMedium"] == "air") %}
+              In your previous report, you told us the total amount released was
+              {% if ( data["releaseMedium2"] == "air") %}
                 64,016.52kg
               {% else %}
                 146.25kg
               {% endif %}
             </div>
             <div class="govuk-input__wrapper">
-              <input class="govuk-input govuk-input--width-5" id="pollutant-amount" name="pollutantAmount2" type="text" inputmode="decimal" aria-describedby="amount-hint">
+              <input class="govuk-input govuk-input--width-10" id="pollutant-amount" name="pollutantAmount2" type="text" inputmode="decimal" aria-describedby="amount-hint">
               <div class="govuk-input__suffix" aria-hidden="true">kg</div>
             </div>
           </div>
+
+          <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                Was any of the total amount released accidentally?
+            </legend>
+            <div class="govuk-radios" data-module="govuk-radios">
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="accidental-yes" name="accidentalRelease2" type="radio" value="Yes" data-aria-controls="conditional-accidental-yes">
+                <label class="govuk-label govuk-radios__label" for="accidental-yes">
+                  Yes
+                </label>
+              </div>
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="accidental-no" name="accidentalRelease2" type="radio" value="No">
+                <label class="govuk-label govuk-radios__label" for="accidental-no">
+                  No
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
 
           <div class="govuk-button-group">
           {{ govukButton({

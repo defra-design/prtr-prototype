@@ -63,15 +63,47 @@
           </dt>
           <dd class="govuk-summary-list__value">
             {% if (data.pollutantAmount2) %}
-              {{ data['pollutantAmount2'] | formatNumber }} kg
+              {{ data['pollutantAmount2'] | formatNumber }}kg
             {% else %}
-              145 kg
+              145kg
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> amount released</span></a>
           </dd>
         </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            Was any of the amount released accidentally?
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.accidentalRelease2) %}
+              {{ data['accidentalRelease2'] }}
+            {% else %}
+              No
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="accidental.html">Change<span class="govuk-visually-hidden"> if any of the amount was released accidentally</span></a>
+          </dd>
+        </div>
+        {% if ( data["accidentalRelease2"] == "Yes") %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            Amount released accidentally
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.pollutantAccidentalAmount2) %}
+              {{ data['pollutantAccidentalAmount2'] | formatNumber }}kg
+            {% else %}
+              12kg
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="accidental.html">Change<span class="govuk-visually-hidden"> the amount was released accidentally</span></a>
+          </dd>
+        </div>
+        {% endif %}
         {% if ( data["belowThreshold2"] == "correct") %}
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -115,39 +147,7 @@
         {% endif %}
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">
-            Was any of the amount released accidentally?
-          </dt>
-          <dd class="govuk-summary-list__value">
-            {% if (data.accidentalRelease2) %}
-              {{ data['accidentalRelease2'] }}
-            {% else %}
-              No
-            {% endif %}
-          </dd>
-          <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="accidental.html">Change<span class="govuk-visually-hidden"> if any of the amount was released accidentally</span></a>
-          </dd>
-        </div>
-        {% if ( data["accidentalRelease2"] == "Yes") %}
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-            Amount released accidentally
-          </dt>
-          <dd class="govuk-summary-list__value">
-            {% if (data.pollutantAccidentalAmount2) %}
-              {{ data['pollutantAccidentalAmount2'] | formatNumber }} kg
-            {% else %}
-              12 kg
-            {% endif %}
-          </dd>
-          <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="accidental.html">Change<span class="govuk-visually-hidden"> the amount was released accidentally</span></a>
-          </dd>
-        </div>
-        {% endif %}
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-            How did you obtain this data?
+            How did you get the data?
           </dt>
           <dd class="govuk-summary-list__value">
             {% if (data.pollutantData2) %}
@@ -163,7 +163,7 @@
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="obtain-data.html">Change<span class="govuk-visually-hidden"> how you obtained this data</span></a>
+            <a class="govuk-link" href="obtain-data.html">Change<span class="govuk-visually-hidden"> how you got the data</span></a>
           </dd>
         </div>
         {% if ( data["pollutantData2"] == "measurement" or data["pollutantData2"] == "calculation") %}

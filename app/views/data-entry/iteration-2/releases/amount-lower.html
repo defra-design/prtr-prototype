@@ -26,9 +26,9 @@
           146.25kg.
         {% endif %}
       </p>
-      <p>This year, you've entered {{ data['pollutantAmount'] | formatNumber }}kg</p>
+      <p>This year, you've entered {{ data['pollutantAmount'] | formatNumber }}kg.</p>
 
-      <form class="form" action="obtain-data" method="post">
+      <form class="form" action="/lower-amount" method="post">
         {% set lowerReason %}
           {{ govukTextarea({
             id: "reason-lower",

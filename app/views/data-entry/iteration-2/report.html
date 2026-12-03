@@ -7,12 +7,16 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full-width">
+    <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-xl">
         {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }} report for 2025
       </h1>
-
+      <p>Add one type of data at a time. You will return to this page to add more data or submit your completed report.</p>
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full-width">
       <div class="govuk-summary-card">
         <div class="govuk-summary-card__title-wrapper">
           <h2 class="govuk-summary-card__title">
@@ -331,21 +335,23 @@
             {% endif %}
         </div>
       </div> -->
-      <div class="govuk-grid-column-two-thirds">
-        {% call govukDetails({
-          summaryText: "I do not have any data to report"
-        }) %}
-          If the facility has not released or transferred any listed pollutants or made any waste transfers, you can <a href="zero-return.html">submit a zero return instead</a>
-        {% endcall %}
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% call govukDetails({
+        summaryText: "No data to report"
+      }) %}
+        If the facility has not released or transferred any listed pollutants or made any waste transfers, you can <a href="zero-return.html">submit a zero return instead</a>
+      {% endcall %}
 
-        <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Submit",
-            href: "submit"
-          }) }}
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Submit",
+          href: "submit"
+        }) }}
 
-          <a class="govuk-link" href="facilities?CSSY=inProgress">Save and come back later</a>
-        </div>
+        <a class="govuk-link" href="facilities?CSSY=inProgress">Save and come back later</a>
       </div>
     </div>
   </div>

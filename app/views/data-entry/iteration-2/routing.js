@@ -71,14 +71,34 @@ subRouter.post('/accidentalRelease1', function(request, response) {
 	}
 })
 
+subRouter.post('/accidentalRelease2', function(request, response) {
+
+	var wasAccidental2 = request.session.data['accidentalRelease2']
+	if (wasAccidental2 == "Yes"){
+		response.redirect("data-entry/iteration-2/releases2/accidental.html")
+	} else if (wasAccidental2 == "No"){
+		response.redirect("data-entry/iteration-2/releases2/amount-lower.html")
+	}
+})
+
 // Significantly lower redirect in pollutant releases journey
 subRouter.post('/lower-amount', function(request, response) {
 
 	var lower = request.session.data['lowerAmount']
 	if (lower == "correct"){
-		response.redirect("data-entry/iteration-2/releases/accidental.html")
+		response.redirect("data-entry/iteration-2/releases/obtain-data.html")
 	} else if (lower == "incorrect"){
 		response.redirect("data-entry/iteration-2/releases/amount.html")
+	}
+})
+
+subRouter.post('/lower-amount2', function(request, response) {
+
+	var lower2 = request.session.data['lowerAmount2']
+	if (lower2 == "correct"){
+		response.redirect("data-entry/iteration-2/releases2/obtain-data.html")
+	} else if (lower2 == "incorrect"){
+		response.redirect("data-entry/iteration-2/releases2/amount.html")
 	}
 })
 
