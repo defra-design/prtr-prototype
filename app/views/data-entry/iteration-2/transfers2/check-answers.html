@@ -33,7 +33,7 @@
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="select-pollutant.html">Change<span class="govuk-visually-hidden"> name of pollutant</span></a>
+            <a class="govuk-link" href="enter-pollutant.html">Change<span class="govuk-visually-hidden"> name of pollutant</span></a>
           </dd>
         </div>
         <div class="govuk-summary-list__row">
@@ -42,43 +42,15 @@
           </dt>
           <dd class="govuk-summary-list__value">
             {% if (data.pollutantTransferAmount2) %}
-              {{ data['pollutantTransferAmount2'] | formatNumber }} kg
+              {{ data['pollutantTransferAmount2'] | formatNumber }}kg
             {% else %}
-              145 kg
+              145kg
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> amount released</span></a>
           </dd>
         </div>
-        {% if ( data["higherAmount2"] == "correct") %}
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Amount is significantly higher than 2025
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Yes, this is correct
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="amount-lower.html">Change<span class="govuk-visually-hidden"> amount is significantly lower than 2025</span></a>
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-            Reason for the increase
-          </dt>
-          <dd class="govuk-summary-list__value">
-            {% if (data.reasonHigher2) %}
-              {{ data['reasonHigher2'] }}
-            {% else %}
-              Production ramped up in 2026
-            {% endif %}
-          </dd>
-          <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> reason amount is significantly higher than 2025</span></a>
-          </dd>
-        </div>
-        {% endif %}
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">
             Was any of the amount released accidentally?
@@ -101,9 +73,9 @@
           </dt>
           <dd class="govuk-summary-list__value">
             {% if (data.pollutantTransferAccidentalAmount2) %}
-              {{ data['pollutantTransferAccidentalAmount2'] | formatNumber }} kg
+              {{ data['pollutantTransferAccidentalAmount2'] | formatNumber }}kg
             {% else %}
-              12 kg
+              12kg
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">

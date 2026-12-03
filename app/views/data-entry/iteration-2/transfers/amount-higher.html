@@ -22,11 +22,11 @@
       <p>Last year you reported the total amount released was 100kg.</p>
       <p>This year you've entered {{ data['pollutantTransferAmount'] | formatNumber }}kg</p>
 
-      <form class="form" action="/higher-amount" method="post">
+      <form class="form" action="/higher-amount-transfer" method="post">
         {% set higherReason %}
           {{ govukTextarea({
             id: "reason-higher",
-            name: "reasonHigher",
+            name: "reasonHigherTrans",
             label: {
               text: "Enter an explanation for the significant increase",
               classes: "govuk-label--s"
@@ -34,7 +34,7 @@
           }) }}
           {% endset -%}
         {{ govukRadios({
-          name: "higherAmount",
+          name: "higherAmountTrans",
           fieldset: {
             legend: {
               text: "Are you sure this amount is correct?",
@@ -68,4 +68,26 @@
     </div>
   </div>
 
+{% endblock %}
+
+{% block govukFooter %}
+ {{ govukFooter({
+   meta: {
+     items: [
+       {
+         href: "amount-lower",
+         text: "View amount lower than last year version"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clear data"
+       }
+     ],
+     visuallyHiddenTitle: "Footer links"
+   }
+ }) }}
 {% endblock %}

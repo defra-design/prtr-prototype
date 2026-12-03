@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  The total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium'] }} is significantly lower than your last report - {{ serviceName }} – GOV.UK Prototype Kit
+  The total amount of {{ data['pollutantTransfer'] }} transferred to wastewater is significantly lower than your last report - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -17,22 +17,16 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-xl">
-        The total amount of {{ data['pollutant2'] }} released to {{ data['releaseMedium2'] }} is significantly lower than your last report
+        The total amount of {{ data['pollutantTransfer'] }} transferred to wastewater is significantly lower than your last report
       </h1>
-      <p>In your last report, you said the total amount released was 
-        {% if ( data["releaseMedium"] == "air") %}
-          64,016.52kg.
-        {% else %}
-          146.25kg.
-        {% endif %}
-      </p>
-      <p>Ths year, you've entered {{ data['pollutantAmount2'] | formatNumber }}kg.</p>
+      <p>Last year you reported the total amount released was 100kg.</p>
+      <p>This year you've entered {{ data['pollutantTransferAmount'] | formatNumber }}kg</p>
 
-      <form class="form" action="/lower-amount2" method="post">
+      <form class="form" action="/lower-amount-transfer" method="post">
         {% set lowerReason %}
           {{ govukTextarea({
             id: "reason-lower",
-            name: "reasonLower2",
+            name: "reasonLowerTrans",
             label: {
               text: "Enter an explanation for the significant decrease",
               classes: "govuk-label--s"
@@ -40,11 +34,11 @@
           }) }}
           {% endset -%}
         {{ govukRadios({
-          name: "lowerAmount2",
+          name: "lowerAmountTrans",
           fieldset: {
             legend: {
               text: "Are you sure this amount is correct?",
-              classes: "govuk-fieldset__legend--s"
+              classes: "govuk-fieldset__legend--m"
             }
           },
           items: [
@@ -74,4 +68,26 @@
     </div>
   </div>
 
+{% endblock %}
+
+{% block govukFooter %}
+ {{ govukFooter({
+   meta: {
+     items: [
+       {
+         href: "amount-higher",
+         text: "View amount higher than last year version"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clear data"
+       }
+     ],
+     visuallyHiddenTitle: "Footer links"
+   }
+ }) }}
 {% endblock %}

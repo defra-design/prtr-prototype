@@ -4,7 +4,7 @@
   {% if ( data["releaseAdded"] == "No") and ( data["transferAdded"] == "No") and ( data["wasteAdded"] == "No") %}
     You cannot submit this report yet – {{ serviceName }} – GOV.UK Prototype Kit
   {% else %}
-    Confirm you have entered all relevant data and are ready to submit this report for review – {{ serviceName }} – GOV.UK Prototype Kit
+    Are you ready to submit the report for this facility? – {{ serviceName }} – GOV.UK Prototype Kit
   {% endif %}
 {% endblock %}
 
@@ -44,13 +44,13 @@
             name: "submitReport",
             fieldset: {
               legend: {
-                text: "Confirm you have entered all relevant data and are ready to submit this report for review",
+                text: "Are you ready to submit the report for this facility?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--xl"
               }
             },
             hint: {
-              text: "Once submitted, you will not be able to change the data reported."
+              html: "<p>Make sure you have entered all relevant data for this facility before you submit the report.</p><p>Once submitted, you will not be able to change the data. Your report will be sent to your regulator for review</p>"
             },
             items: [
               {

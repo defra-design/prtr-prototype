@@ -54,7 +54,7 @@
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="select-pollutant.html">Change<span class="govuk-visually-hidden"> name of pollutant</span></a>
+            <a class="govuk-link" href="enter-pollutant.html">Change<span class="govuk-visually-hidden"> name of pollutant</span></a>
           </dd>
         </div>
         <div class="govuk-summary-list__row">
@@ -120,13 +120,13 @@
         {% if ( data["lowerAmount"] == "correct") %}
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Amount is significantly lower than 2025
+              Amount is significantly lower than last report
             </dt>
             <dd class="govuk-summary-list__value">
               Yes, this is correct
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="amount-lower.html">Change<span class="govuk-visually-hidden"> amount is significantly lower than 2025</span></a>
+              <a class="govuk-link" href="amount-lower.html">Change<span class="govuk-visually-hidden"> amount is significantly lower</span></a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -141,7 +141,35 @@
             {% endif %}
           </dd>
           <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="amount-lower.html">Change<span class="govuk-visually-hidden"> reason amount is significantly lower than 2025</span></a>
+            <a class="govuk-link" href="amount-lower.html">Change<span class="govuk-visually-hidden"> reason amount is significantly lower</span></a>
+          </dd>
+        </div>
+        {% endif %}
+        {% if ( data["higherAmount"] == "correct") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Amount is significantly higher than last report
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Yes, this is correct
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> amount is significantly higher</span></a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            Reason for the increase
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.reasonHigher) %}
+              {{ data['reasonHigher'] }}
+            {% else %}
+              The process creating this pollutant was at a much higher volume 
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> reason amount is significantly higher</span></a>
           </dd>
         </div>
         {% endif %}

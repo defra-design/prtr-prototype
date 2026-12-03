@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  What was the total amount of {{ data['pollutantTransfer2'] }} transferred to wastewater? – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ data['pollutantTransfer2'] | capitalize }} transferred to wastewater – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -16,29 +16,54 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <form class="form" action="accidental" method="post">
+        <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+        <h1 class="govuk-heading-xl">
+          {{ data['pollutantTransfer2'] | capitalize }} transferred to wastewater
+        </h1>
+        <form class="form" action="/accidentalTransfer2" method="post">
           <div class="govuk-form-group">
-            <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
-            <h1 class="govuk-label-wrapper">
-              <label class="govuk-label govuk-label--xl" for="pollutant-amount">
-                What was the total amount of {{ data['pollutantTransfer2'] }} transferred to wastewater?
-              </label>
-            </h1>
+            <label class="govuk-label govuk-label--m" for="pollutant-transfer-amount">
+              What was the total amount transferred?
+            </label>
             <div id="amount-hint" class="govuk-hint">
               In your previous report, you told us the total amount transferred was 146.25kg
             </div>
             <div class="govuk-input__wrapper">
-              <input class="govuk-input govuk-input--width-5" id="pollutant-transfer-amount" name="pollutantTransferAmount2" type="text" inputmode="decimal" aria-describedby="amount-hint">
+              <input class="govuk-input govuk-input--width-10" id="pollutant-transfer-amount" name="pollutantTransferAmount2" type="text" inputmode="decimal" aria-describedby="amount-hint">
               <div class="govuk-input__suffix" aria-hidden="true">kg</div>
             </div>
           </div>
 
+          <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                Was any of the total amount transferred accidentally?
+            </legend>
+            <div class="govuk-radios" data-module="govuk-radios">
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="accidental-yes" name="accidentalTransfer2" type="radio" value="Yes" data-aria-controls="conditional-accidental-yes">
+                <label class="govuk-label govuk-radios__label" for="accidental-yes">
+                  Yes
+                </label>
+              </div>
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="accidental-no" name="accidentalTransfer2" type="radio" value="No">
+                <label class="govuk-label govuk-radios__label" for="accidental-no">
+                  No
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
           <div class="govuk-button-group">
-            {{ govukButton({
-              text: "Continue"
-            }) }}
-            <a class="govuk-link" href="../report.html">Cancel</a>
-          </div>
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
 
         </form>
 

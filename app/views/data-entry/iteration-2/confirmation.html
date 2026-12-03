@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Return submitted – {{ serviceName }} – GOV.UK Prototype Kit
+  Report submitted – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -14,13 +14,19 @@
 
       <div class="govuk-panel govuk-panel--confirmation">
         <h1 class="govuk-panel__title">
-          Return submitted
+          Report submitted
         </h1>
+        <div class="govuk-panel__body">
+          {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}
+        </div>
       </div>
-      <p class="govuk-body">Your PRTR return has been sent to your Regulator for review.</p>
-      <p class="govuk-body">They will contact you to let you know if the data has been approved or rejected.</p>
+      <p class="govuk-body">Your report for this facility has been sent to your regulator for review.</p>
+      <p class="govuk-body">They will contact you to tell you whether your report has been approved or rejected.</p>
 
-      <p><a href="facilities.html?CSSY=submitted">Return to facilities</a></p>
+      <h2 class="govuk-heading-m">Report for another facility</h2>
+      <p>If you need to submit data for another facility, you can return to your facilities and start another report.</p>
+
+      <p><a href="facilities.html?CSSY=submitted">Facilities you are responsible for</a></p>
 
     </div>
   </div>

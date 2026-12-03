@@ -77,7 +77,7 @@ subRouter.post('/accidentalRelease2', function(request, response) {
 	if (wasAccidental2 == "Yes"){
 		response.redirect("data-entry/iteration-2/releases2/accidental.html")
 	} else if (wasAccidental2 == "No"){
-		response.redirect("data-entry/iteration-2/releases2/amount-lower.html")
+		response.redirect("data-entry/iteration-2/releases2/obtain-data.html")
 	}
 })
 
@@ -92,15 +92,18 @@ subRouter.post('/lower-amount', function(request, response) {
 	}
 })
 
-subRouter.post('/lower-amount2', function(request, response) {
+// Significantly higher redirect in pollutant releases journey
+subRouter.post('/higher-amount', function(request, response) {
 
-	var lower2 = request.session.data['lowerAmount2']
-	if (lower2 == "correct"){
-		response.redirect("data-entry/iteration-2/releases2/obtain-data.html")
-	} else if (lower2 == "incorrect"){
-		response.redirect("data-entry/iteration-2/releases2/amount.html")
+	var higher = request.session.data['higherAmount']
+	if (higher == "correct"){
+		response.redirect("data-entry/iteration-2/releases/obtain-data.html")
+	} else if (higher == "incorrect"){
+		response.redirect("data-entry/iteration-2/releases/amount.html")
 	}
 })
+
+
 
 // Data method in pollutant releases journey
 subRouter.post('/select-method-release', function(request, response) {
@@ -127,13 +130,45 @@ subRouter.post('/select-method-release2', function(request, response) {
 	}
 })
 
-// Significantly higher redirect in pollutant transfers journey
-subRouter.post('/higher-amount', function(request, response) {
+// Accidental routing in pollutant transfers journey
+subRouter.post('/accidentalTransfer1', function(request, response) {
 
-	var higher = request.session.data['higherAmount']
-	if (higher == "correct"){
+	var wasAccidentalTrans = request.session.data['accidentalTransfer']
+	if (wasAccidentalTrans == "Yes"){
 		response.redirect("data-entry/iteration-2/transfers/accidental.html")
-	} else if (higher == "incorrect"){
+	} else if (wasAccidentalTrans == "No"){
+		response.redirect("data-entry/iteration-2/transfers/amount-higher.html")
+	}
+})
+
+subRouter.post('/accidentalTransfer2', function(request, response) {
+
+	var wasAccidentalTrans2 = request.session.data['accidentalTransfer2']
+	if (wasAccidentalTrans2 == "Yes"){
+		response.redirect("data-entry/iteration-2/transfers2/accidental.html")
+	} else if (wasAccidentalTrans2 == "No"){
+		response.redirect("data-entry/iteration-2/transfers2/obtain-data.html")
+	}
+})
+
+// Significantly higher redirect in pollutant transfers journey
+subRouter.post('/higher-amount-transfer', function(request, response) {
+
+	var higherTrans = request.session.data['higherAmountTrans']
+	if (higherTrans == "correct"){
+		response.redirect("data-entry/iteration-2/transfers/obtain-data.html")
+	} else if (higherTrans == "incorrect"){
+		response.redirect("data-entry/iteration-2/transfers/amount.html")
+	}
+})
+
+// Significantly higher redirect in pollutant transfers journey
+subRouter.post('/lower-amount-transfer', function(request, response) {
+
+	var lowerTrans = request.session.data['lowerAmountTrans']
+	if (lowerTrans == "correct"){
+		response.redirect("data-entry/iteration-2/transfers/obtain-data.html")
+	} else if (lowerTrans == "incorrect"){
 		response.redirect("data-entry/iteration-2/transfers/amount.html")
 	}
 })
