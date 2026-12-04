@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  What type of waste are you reporting on? – {{ serviceName }} – GOV.UK Prototype Kit
+  What type of waste transfer was it? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -16,14 +16,17 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="/waste-type2" method="post">
-        <div class="govuk-form-group">
+        <div class="govuk-form-group" aria-describedby="wastetype-hint">
           <fieldset class="govuk-fieldset">
             <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
               <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
               <h1 class="govuk-fieldset__heading">
-                What type of waste are you reporting on?
+                What type of waste transfer was it?
               </h1>
             </legend>
+            <div id="wastetype-hint" class="govuk-hint">
+              Add each type of waste transfer separately
+            </div>
             <div class="govuk-radios" data-module="govuk-radios">
               
               <div class="govuk-radios__item">

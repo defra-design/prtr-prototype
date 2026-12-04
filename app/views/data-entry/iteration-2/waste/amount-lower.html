@@ -19,16 +19,17 @@
       <h1 class="govuk-heading-xl">
         The {{ data['wasteTreatment'] }} amount is significantly lower than your last report
       </h1>
-      <p>In your 2024 report, you entered 
+      <p>In your last report you entered 
         {% if ( data["wasteType"] == "Hazardous") %}
-          5,788 tonnes.
+          5,788 tonnes
         {% else %}
-          134,982 tonnes.
+          134,982 tonnes
         {% endif %}
+          for the same transfer.
       </p>
-      <p>For 2025, you've entered {{ data['wasteAmount'] | formatNumber }} tonnes.</p>
+      <p>This year you've entered {{ data['wasteAmount'] | formatNumber }} tonnes</p>
 
-      <form class="form" action="obtain-data" method="post">
+      <form class="form" action="/lower-amount-waste" method="post">
         {% set lowerReason %}
           {{ govukTextarea({
             id: "reason-lower",
@@ -44,7 +45,7 @@
           fieldset: {
             legend: {
               text: "Are you sure this amount is correct?",
-              classes: "govuk-fieldset__legend--s"
+              classes: "govuk-fieldset__legend--m"
             }
           },
           items: [

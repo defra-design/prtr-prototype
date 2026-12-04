@@ -282,6 +282,28 @@ subRouter.post('/confirm-dump-site2', function(request, response) {
 	}
 })
 
+// Significantly lower redirect in waste journey
+subRouter.post('/lower-amount-waste', function(request, response) {
+
+	var lowerWaste = request.session.data['lowerAmountWaste']
+	if (lowerWaste == "correct"){
+		response.redirect("data-entry/iteration-2/waste/obtain-data.html")
+	} else if (lowerWaste == "incorrect"){
+		response.redirect("data-entry/iteration-2/waste/amount.html")
+	}
+})
+
+// Significantly higher redirect in waste journey
+subRouter.post('/higher-amount-waste', function(request, response) {
+
+	var higherWaste = request.session.data['higherAmountWaste']
+	if (higherWaste == "correct"){
+		response.redirect("data-entry/iteration-2/waste/obtain-data.html")
+	} else if (higherWaste == "incorrect"){
+		response.redirect("data-entry/iteration-2/waste/amount.html")
+	}
+})
+
 // Data method in waste transfer journey
 subRouter.post('/select-method-waste', function(request, response) {
 

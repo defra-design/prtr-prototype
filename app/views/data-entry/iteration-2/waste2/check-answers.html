@@ -125,34 +125,6 @@
               <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> disposal amount</span></a>
             </dd>
           </div>
-          {% if ( data["higherAmountWaste2"] == "correct") %}
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                Amount is significantly higher than 2025
-              </dt>
-              <dd class="govuk-summary-list__value">
-                Yes, this is correct
-              </dd>
-              <dd class="govuk-summary-list__actions">
-                <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> amount is significantly lower than 2025</span></a>
-              </dd>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                Reason for the increase
-              </dt>
-              <dd class="govuk-summary-list__value">
-                {% if (data.reasonHigherWaste2) %}
-                  {{ data['reasonHigherWaste2'] }}
-                {% else %}
-                  Decommissioned and dismantled a furnace
-                {% endif %}
-              </dd>
-              <dd class="govuk-summary-list__actions">
-                <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> reason amount is significantly higher than 2025</span></a>
-              </dd>
-            </div>
-          {% endif %}
         {% endif %}
 
         {% if ( data["wasteTreatment2"] == "recovery") %}
@@ -171,34 +143,6 @@
               <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> recovery amount</span></a>
             </dd>
           </div>
-          {% if ( data["higherAmountWaste2"] == "correct") %}
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                Amount is significantly higher than 2025
-              </dt>
-              <dd class="govuk-summary-list__value">
-                Yes, this is correct
-              </dd>
-              <dd class="govuk-summary-list__actions">
-                <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> amount is significantly higher than 2025</span></a>
-              </dd>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                Reason for the increase
-              </dt>
-              <dd class="govuk-summary-list__value">
-                {% if (data.reasonHigherWaste2) %}
-                  {{ data['reasonHigherWaste2'] }}
-                {% else %}
-                  Decommissioned and dismantled a furnace
-                {% endif %}
-              </dd>
-              <dd class="govuk-summary-list__actions">
-                <a class="govuk-link" href="amount-higher.html">Change<span class="govuk-visually-hidden"> reason amount is significantly higher than 2025</span></a>
-              </dd>
-            </div>
-          {% endif %}
         {% endif %}
         
         

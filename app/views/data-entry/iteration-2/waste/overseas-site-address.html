@@ -26,7 +26,7 @@
           }
         }) %}
         <div id="contact-hint" class="govuk-hint">
-          This address must be outside of the UK
+          This address must be outside the United Kingdom
         </div>
         {{ govukInput({
             label: {
@@ -96,9 +96,12 @@
 
         {% endcall %}
 
-        {{ govukButton({
-          text: "Continue"
-        }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
 
       </form>
 
