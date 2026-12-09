@@ -1,0 +1,151 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Celsa Swansea Scrap Yard 2025 PRTR data  – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full-width">
+
+      <h1 class="govuk-heading-xl">
+        Celsa Swansea Scrap Yard<br/>
+        2025 PRTR data
+      </h1>
+
+      <div class="govuk-accordion" data-module="govuk-accordion" id="accordion-default">
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-1">
+                Pollutant releases to air
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-1" class="govuk-accordion__section-content">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Pollutant releases to air</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header govuk-!-padding-left-3" style="background-color:#F5F5F5;" width="25%">Pollutant</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric" width="25%">Total</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric" width="25%">Accidental</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric" width="25%">Method</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header govuk-!-padding-left-3" style="background-color:#F5F5F5; border-bottom:0;">Cadmium and compounds (as Cd)</th>
+                  <td class="govuk-table__cell govuk-table__cell--numeric" style="border-bottom:0;">42kg</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric" style="border-bottom:0;">2.46kg</td>
+                  <td class="govuk-table__cell govuk-table__header--numeric" style="border-bottom:0;">C-INT<br/>ISO/1234</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header govuk-!-padding-left-3" style="background-color:#F5F5F5;">Previous report</th>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">160kg</td>
+                  <td class="govuk-table__cell" colspan="2">
+                    <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Reason for significant decrease</h3>
+                    <p>We reduced production of the thing that produces this pollutant</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-2">
+                Pollutant releases to water
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-2" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-3">
+                Pollutant releases to land
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for Know your audience.</p>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-4">
+                Pollutant transfers to wastewater
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-4" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for How people read.</p>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-3">
+                Non-hazardous waste transferred in UK
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for Know your audience.</p>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-3">
+                Hazardous waste transferred in UK
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for Know your audience.</p>
+          </div>
+        </div>
+        <div class="govuk-accordion__section">
+          <div class="govuk-accordion__section-header">
+            <h2 class="govuk-accordion__section-heading">
+              <span class="govuk-accordion__section-button" id="accordion-default-heading-3">
+                Hazardous waste transferred overseas
+              </span>
+            </h2>
+          </div>
+          <div id="accordion-default-content-3" class="govuk-accordion__section-content">
+            <p class="govuk-body">This is the content for Know your audience.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Approve"
+        }) }}
+
+        {{ govukButton({
+          text: "Reject",
+          classes: "govuk-button--secondary"
+        }) }}
+      </div>
+
+    </div>
+  </div>
+
+{% endblock %}
