@@ -1,0 +1,45 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  How much of the total was released accidentally? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="amount-lower" method="post">
+        <div class="govuk-form-group">
+          <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--xl" for="pollutant-accidental-amount">
+              How much of the total was released accidentally?
+            </label>
+          </h1>
+          <div id="pollutant-accidental-amount-hint" class="govuk-hint">
+            You entered a total amount of {{ data['pollutantAmount'] | formatNumber }}kg of {{ data['pollutant'] }} released to {{ data['releaseMedium'] }}
+          </div>
+          <div class="govuk-input__wrapper">
+            <input class="govuk-input govuk-input--width-10" id="pollutant-accidental-amount" name="pollutantAccidentalAmount" type="text" inputmode="decimal" aria-describedby="pollutant-accidental-amount-hint">
+            <div class="govuk-input__suffix" aria-hidden="true">kg</div>
+          </div>
+        </div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

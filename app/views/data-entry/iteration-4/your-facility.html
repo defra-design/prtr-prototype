@@ -1,0 +1,56 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Select facilities you are not responsible for – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="not-responsible" method="post">
+        {{ govukCheckboxes({
+          name: "select-facilities",
+          fieldset: {
+            legend: {
+              text: "Select facilities you are not responsible for",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },
+          hint: {
+            html: "<p>You will no longer be able to report data for any facilities you select.</p><p>Your regulator will need to tell Defra who is responsible for reporting data for them</p>"
+          },
+          items: [
+            {
+              value: "1",
+              text: "Celsa Manufacturing UK Ltd, Cardiff Rod And Bar Mill"
+            },
+            {
+              value: "2",
+              text: "Celsa Swansea Scrap Yard"
+            }
+          ]
+        }) }}
+        
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Confirm and submit"
+        }) }}
+        <a class="govuk-link" href="facilities.html">Cancel</a>
+      </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

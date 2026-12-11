@@ -1,0 +1,95 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Which waste transport company did you use? - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="" method="post">
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" aria-describedby="previous-transport-hint">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+              <h1 class="govuk-fieldset__heading">
+                Which waste transport company did you use?
+              </h1>
+            </legend>
+            <div id="previous-transport-hint" class="govuk-hint">
+              You've previously used these waste transport companies. Select the company you used to transfer this waste in 2025
+            </div>
+            <div class="govuk-radios" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="select-transport-address" name="selectTransportAddress" type="radio" value="sweden">
+                <label class="govuk-label govuk-radios__label" for="select-transport-address">
+                  Renova Miljo<br/>
+                  AB Box 36<br/>
+                  Gothenburg<br/>
+                  40120<br/>
+                  Sweden
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="select-transport-address-2" name="selectTransportAddress" type="radio" value="france">
+                <label class="govuk-label govuk-radios__label" for="select-transport-address-2">
+                  Metal Blanc<br/>
+                  48 Rue Louis Pasteur<br/>
+                  Bourg-Fidele<br/>
+                  08230<br/>
+                  France
+                </label>
+              </div>
+              <div class="govuk-radios__divider">or</div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="select-transport-address-3" name="selectTransportAddress" type="radio" value="other">
+                <label class="govuk-label govuk-radios__label" for="select-transport-address-3">
+                  I used a different company
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
+{% block govukFooter %}
+ {{ govukFooter({
+   meta: {
+     items: [
+       {
+         href: "transport-company-confirm",
+         text: "Confirm transport company same as last year"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clear data"
+       }
+     ],
+     visuallyHiddenTitle: "Footer links"
+   }
+ }) }}
+{% endblock %}

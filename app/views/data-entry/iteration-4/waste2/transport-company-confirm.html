@@ -1,0 +1,86 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Did you use the same waste transport company as 2024? - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Did you use the same waste transport company as 2024?
+      </h1>
+      <p>In your last report, you said you used the following transport company for this waste transfer:</p>
+      <p>
+        Renova Miljo<br/>
+        AB Box 36<br/>
+        Gothenburg<br/>
+        40120<br/>
+        Sweden
+      </p>
+
+      <form class="form" action="/confirm-transport-company2" method="post">
+        
+        {{ govukRadios({
+          name: "confimTransportCompany2",
+          fieldset: {
+            legend: {
+              text: "Is this the company you used for this transfer in 2025?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "confirm",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No, I used a different company"
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
+{% block govukFooter %}
+ {{ govukFooter({
+   meta: {
+     items: [
+       {
+         href: "transport-company-select",
+         text: "Select from previously used transport companies"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clear data"
+       }
+     ],
+     visuallyHiddenTitle: "Footer links"
+   }
+ }) }}
+{% endblock %}

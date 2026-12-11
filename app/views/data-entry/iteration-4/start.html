@@ -1,0 +1,37 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Report industrial emissions – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Report industrial emissions
+      </h1>
+
+      <p>You have been asked to report information for the UK Pollutant Release and Transfer Register (PRTR) for this facility:</p>
+
+      <div class="govuk-inset-text">
+        {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}
+      </div>
+      
+
+      {{ govukButton({
+        text: "Start report",
+        href: "zero-return",
+        isStartButton: true
+      }) }}
+
+      <p><a href="not-responsible.html">I am not responsible for reporting for this facility</a></p>
+
+    </div>
+
+    
+  </div>
+
+{% endblock %}

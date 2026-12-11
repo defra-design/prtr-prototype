@@ -1,0 +1,34 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Report submitted – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="govuk-panel govuk-panel--confirmation">
+        <h1 class="govuk-panel__title">
+          Report submitted
+        </h1>
+        <div class="govuk-panel__body">
+          {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}
+        </div>
+      </div>
+      <p class="govuk-body">Your report for this facility has been sent to your regulator for review.</p>
+      <p class="govuk-body">They will contact you to tell you whether your report has been approved or rejected.</p>
+
+      <h2 class="govuk-heading-m">Report for another facility</h2>
+      <p>If you need to submit data for another facility, you can return to your facilities and start another report.</p>
+
+      <p><a href="facilities.html?CSSY=submitted">Facilities you are responsible for</a></p>
+
+    </div>
+  </div>
+
+{% endblock %}

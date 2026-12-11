@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {% if ( data["releaseAdded"] == "No") and ( data["transferAdded"] == "No") and ( data["wasteAdded"] == "No") %}
+    You cannot submit this report yet – {{ serviceName }} – GOV.UK Prototype Kit
+  {% else %}
+    Are you ready to submit the report for this facility? – {{ serviceName }} – GOV.UK Prototype Kit
+  {% endif %}
+{% endblock %}
+
+{% block containerStart %}
+  
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+      {% if ( data["releaseAdded"] == "No") and ( data["transferAdded"] == "No") and ( data["wasteAdded"] == "No") %}
+        <h1 class="govuk-heading-xl">
+          You cannot submit this report yet
+        </h1>
+        <p>You must add data for at least one of the reporting categories: pollutant releases, pollutant transfers, or waste transfers.</p>
+        <p><a class="govuk-link" href="report">Return to report summary</a></p>
+      {% else %}
+        <!--<h1 class="govuk-heading-xl">
+          Confirm you have entered all relevant data and are ready to submit this report for review
+        </h1>
+        <p>You have not added data for:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          {% if ( data["releaseAdded"] == "No") %}
+            <li>pollutant releases</li>
+          {% endif %}
+          {% if ( data["transferAdded"] == "No") %}
+            <li>pollutant transfers to wastewater</li>
+          {% endif %}
+          {% if ( data["wasteAdded"] == "No") %}
+            <li>waste transfers</li>
+          {% endif %}
+        </ul> -->
+        <form class="form" action="/submit-return" method="post">
+          {{ govukRadios({
+            name: "submitReport",
+            fieldset: {
+              legend: {
+                text: "Are you ready to submit the report for this facility?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--xl"
+              }
+            },
+            hint: {
+              html: "<p>Make sure you have entered all relevant data for this facility before you submit the report.</p><p>Once submitted, you will not be able to change the data. Your report will be sent to your regulator for review</p>"
+            },
+            items: [
+              {
+                value: "Yes",
+                text: "Yes, submit this report"
+              },
+              {
+                value: "No",
+                text: "No, I need to return to the report summary"
+              }
+            ]
+          }) }}
+
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Continue"
+            }) }}
+            <a class="govuk-link" href="../report.html">Cancel</a>
+          </div>
+        </form>
+      {% endif %}
+
+
+    
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Facilities you are responsible for - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Facilities you are responsible for
+      </h1>
+
+      <ul class="govuk-task-list">
+        
+        <li class="govuk-task-list__item govuk-task-list__item--with-link">
+          <div class="govuk-task-list__name-and-hint govuk-!-width-two-thirds">
+            <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="facility-1-status">
+              Celsa Manufacturing UK Ltd, Cardiff Rod And Bar Mill
+            </a>
+          </div>
+          <div class="govuk-task-list__status" id="facility-1-status">
+            Not started
+          </div>
+        </li>
+        <li class="govuk-task-list__item govuk-task-list__item--with-link">
+          <div class="govuk-task-list__name-and-hint govuk-!-width-two-thirds">
+            {% if ( data["CSSY"] == "zero") or ( data["CSSY"] == "queried") or ( data["CSSY"] == "submitted") %}
+              Celsa Swansea Scrap Yard
+            {% elseif ( data["CSSY"] == "inProgress") %}
+              <a class="govuk-link govuk-task-list__link" href="report?facility-name=Celsa Swansea Scrap Yard" aria-describedby="facility-2-status">
+                Celsa Swansea Scrap Yard
+              </a>
+            {% else %}
+              <a class="govuk-link govuk-task-list__link" href="zero-return.html?facility-name=Celsa Swansea Scrap Yard" aria-describedby="facility-2-status">
+                Celsa Swansea Scrap Yard
+              </a>
+            {% endif %}
+          </div>
+          <div class="govuk-task-list__status" id="facility-2-status">
+            {% if ( data["CSSY"] == "submitted") %}
+              <strong class="govuk-tag govuk-tag--blue" style="max-width:fit-content;">
+                Report submitted
+              </strong>
+            {% elseif ( data["CSSY"] == "zero") %}
+              <strong class="govuk-tag govuk-tag--blue" style="max-width:fit-content;">
+                Zero return submitted
+              </strong>
+            {% elseif ( data["CSSY"] == "queried") %}
+              <strong class="govuk-tag govuk-tag--grey">
+                Wrong assignment
+              </strong>
+            {% elseif ( data["CSSY"] == "inProgress") %}
+              <strong class="govuk-tag govuk-tag--yellow">
+                Report in progress
+              </strong>
+            {% else %}
+              Not started
+            {% endif %}
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="govuk-heading-l">Is this list correct?</h2>
+
+      <p><a href="missing-facility">Tell us about a missing facility</a></p>
+      <p><a href="your-facility">Tell us about facility you are not responsible for</a></p>
+
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block govukFooter %}
+ {{ govukFooter({
+   meta: {
+     items: [
+       {
+         href: "facilities-all-statuses",
+         text: "View all facility statuses"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clear data"
+       }
+     ],
+     visuallyHiddenTitle: "Footer links"
+   }
+ }) }}
+{% endblock %}

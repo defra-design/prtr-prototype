@@ -1,0 +1,110 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Calculated data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+      <h1 class="govuk-heading-xl">Calculated data</h1>
+      <p><a href="https://www.gov.uk/guidance/uk-pollutant-release-and-transfer-register-prtr-data-sets#methods-for-obtaining-data" target="_blank">Read more about these data methods (opens in new tab)</a></p>
+      <form class="form" action="check-answers" method="post">
+        
+        {% set Cdesignation %}
+          {{ govukInput({
+            id: "C-INT-designation",
+            name: "CINTDesignationWaste2",
+            classes: "govuk-input--width-10",
+            label: {
+              text: "Enter ISO or CEN designation",
+              classes: "govuk-label--s"
+            }
+          }) }}
+          {% endset -%}
+        {{ govukRadios({
+          name: "wasteMethodC2",
+          fieldset: {
+            legend: {
+              html: "What calculation method did you use?",
+              isPageHeading: false,
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "C-ALT",
+              text: "C-ALT"
+            },
+            {
+              value: "C-CRM",
+              text: "C-CRM"
+            },
+            {
+              value: "C-ETS",
+              text: "C-ETS"
+            },
+            {
+              value: "C-INT",
+              text: "C-INT",
+              conditional: {
+              html: Cdesignation
+            }
+            },
+            {
+              value: "C-IPCC",
+              text: "C-IPCC"
+            },
+            {
+              value: "C-MAB",
+              text: "C-MAB"
+            },
+            {
+              value: "C-NRB",
+              text: "C-NRB"
+            },
+            {
+              value: "C-OTH",
+              text: "C-OTH"
+            },
+            {
+              value: "C-PER",
+              text: "C-PER"
+            },
+            {
+              value: "C-SSC",
+              text: "C-SSC"
+            },
+            {
+              value: "C-UNECE/EMEP",
+              text: "C-UNECE/EMEP"
+            },
+            {
+              value: "C-WEIGH",
+              text: "C-WEIGH"
+            }
+          ]
+        }) }}
+        
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

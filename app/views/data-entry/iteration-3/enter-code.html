@@ -1,0 +1,59 @@
+{% extends "layouts/main-no-nav.html" %}
+
+{% block pageTitle %}
+  Check your email for a code – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Check your email for a code
+      </h1>
+      <p>We've sent a code to {{ data['enterEmail'] }}. Do not share the code with anyone else.</p>
+      <p>The code email can take a few minutes to arrive.</p>
+      <p>If you do not receive the code within 10 minutes:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          check the email is not in your spam or junk folder
+        </li>
+        <li>
+          check you are connected to the internet
+        </li>
+      </ul>
+      <form class="form" action="operator-start" method="post">
+
+        {{ govukInput({
+          label: {
+            text: "Enter code",
+            classes: "govuk-label--m"
+          },
+          classes: "govuk-!-width-one-third",
+          id: "enter-code",
+          name: "enterCode"
+        }) }}
+
+        {% call govukDetails({
+          summaryText: "My code hasn't arrived or isn't working"
+        }) %}
+          <p>The code is valid for 15 minutes</p>
+          <p>You can <a class="govuk-link" href="request-code.html">request a new code by email</a> if you need one.</p>
+          <p><a href="mailto:prtr-support@defra.gov.uk">Contact prtr-support@defra.gov.uk</a> if you are still having a problem accessing the service.</p>
+        {% endcall %}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

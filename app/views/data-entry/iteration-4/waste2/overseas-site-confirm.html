@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Did this company take the waste to the same site as 2024? - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Did this company take the waste to the same site as 2024?
+      </h1>
+      <p>In your last report, you gave this site address:</p>
+      <p>
+        Marieholmsgatan<br/>
+        Gothenburg<br/>
+        415 20<br/>
+        Sweden
+      </p>
+
+      <form class="form" action="/confirm-dump-site2" method="post">
+        
+        {{ govukRadios({
+          name: "confimSite2",
+          fieldset: {
+            legend: {
+              text: "Is this the site the waste was taken to in 2025?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "confirm",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No, it was taken to a different site"
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

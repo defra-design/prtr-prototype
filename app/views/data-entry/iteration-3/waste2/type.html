@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  What type of waste transfer was it? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="/waste-type2" method="post">
+        <div class="govuk-form-group" aria-describedby="wastetype-hint">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+              <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+              <h1 class="govuk-fieldset__heading">
+                What type of waste transfer was it?
+              </h1>
+            </legend>
+            <div id="wastetype-hint" class="govuk-hint">
+              Add each type of waste transfer separately
+            </div>
+            <div class="govuk-radios" data-module="govuk-radios">
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hazardous" name="wasteType2" type="radio" value="Hazardous">
+                <label class="govuk-label govuk-radios__label" for="hazardous">
+                  Hazardous waste
+                </label>
+              </div>
+              
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="nonhazardous" name="wasteType2" type="radio" value="Non-hazardous">
+                <label class="govuk-label govuk-radios__label" for="nonhazardous">
+                  Non-hazardous waste
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="../report.html">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

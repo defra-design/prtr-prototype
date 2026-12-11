@@ -1,0 +1,48 @@
+{% extends "layouts/main-no-nav.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        {{ serviceName }}
+      </h1>
+      <p></p>
+
+      <form class="form" action="enter-code" method="post">
+
+        {{ govukInput({
+          label: {
+            text: "Enter your email address",
+            classes: "govuk-label--m"
+          },
+          classes: "govuk-!-width-one-third",
+          id: "enter-email",
+          name: "enterEmail"
+        }) }}
+
+        {% call govukDetails({
+          summaryText: "My email address is not recognised"
+        }) %}
+          <a href="mailto:prtr-support@defra.gov.uk">Contact prtr-support@defra.gov.uk</a> if your email is not recognised or you need help accessing the service.
+        {% endcall %}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

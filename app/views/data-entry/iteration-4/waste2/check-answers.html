@@ -1,0 +1,234 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
+      <h1 class="govuk-heading-xl">
+        Check your answers
+      </h1>
+
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            Type of waste
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.wasteType2) %}
+              {% if ( data["wasteType2"] == "Hazardous") %}
+                Hazardous
+              {% elseif ( data["wasteType2"] == "Non-hazardous") %}
+                Non-hazardous
+              {% endif %}
+            {% else %}
+              Hazardous
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="type.html">Change<span class="govuk-visually-hidden"> type of waste</span></a>
+          </dd>
+        </div>
+        {% if ( data["wasteType2"] == "Hazardous") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Was it transferred overseas?
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if (data.wasteMovement2) %}
+                {% if ( data["wasteMovement2"] == "inUK") %}
+                  No, it was transferred within the UK
+                {% elseif ( data["wasteMovement2"] == "overseas") %}
+                  Yes, it was transferred overseas
+                {% endif %}
+              {% else %}
+                No, it was transferred within the UK
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="movement.html">Change<span class="govuk-visually-hidden"> if the waste was transferred overseas</span></a>
+            </dd>
+          </div>
+        {% endif %}
+        {% if ( data["wasteType2"] == "Hazardous") and ( data["wasteMovement2"] == "overseas") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Transport company
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Renova Miljo<br/>
+              AB Box 36<br/>
+              Gothenburg<br/>
+              40120<br/>
+              Sweden
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="transport-company-confirm.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Transfer site
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Marieholmsgatan<br/>
+              Gothenburg<br/>
+              415 20<br/>
+              Sweden
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="overseas-site-confirm.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
+            </dd>
+          </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            Treatment
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.wasteTreatment2) %}
+              {{ data['wasteTreatment2'] | capitalize }}
+            {% else %}
+              Recovery
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="treatment.html">Change<span class="govuk-visually-hidden"> treatment of the waste</span></a>
+          </dd>
+        </div>
+        
+        
+        {% if ( data["wasteTreatment2"] == "disposal") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Disposal amount
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if (data.wasteAmount2) %}
+                {{ data['wasteAmount2'] | formatNumber }} tonnes
+              {% else %}
+                100,000 tonnes
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> disposal amount</span></a>
+            </dd>
+          </div>
+        {% endif %}
+
+        {% if ( data["wasteTreatment2"] == "recovery") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Recovery amount
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if (data.wasteAmount2) %}
+                {{ data['wasteAmount2'] | formatNumber }} tonnes
+              {% else %}
+                100,000 tonnes
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="amount.html">Change<span class="govuk-visually-hidden"> recovery amount</span></a>
+            </dd>
+          </div>
+        {% endif %}
+        
+        
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">
+            How did you get the data?
+          </dt>
+          <dd class="govuk-summary-list__value">
+            {% if (data.wasteData2) %}
+              {% if ( data["wasteData2"] == "measurement") %}
+                Measured
+              {% elseif ( data["wasteData2"] == "calculation") %}
+                Calculated
+              {% elseif ( data["wasteData2"] == "estimated") %}
+                Estimated
+              {% endif %}
+            {% else %}
+              Estimated
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="obtain-data.html">Change<span class="govuk-visually-hidden"> how you obtained this data</span></a>
+          </dd>
+        </div>
+        {% if ( data["wasteData2"] == "measurement" or data["wasteData2"] == "calculation") %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Method of {{ data['wasteData2'] }}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if ( data["wasteData2"] == "measurement") %}
+                {{ data['wasteMethod2'] }}
+              {% elseif ( data["wasteData2"] == "calculation") %}
+                {{ data['wasteMethodC2'] }}
+              {% else %}
+                C-PER
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if ( data["wasteData2"] == "measurement") %}
+                <a class="govuk-link" href="select-method-measurement.html">Change<span class="govuk-visually-hidden"> method of {{ data['pollutantData'] }}</span></a>
+              {% elseif ( data["wasteData2"] == "calculation") %}
+                <a class="govuk-link" href="select-method-calculation.html">Change<span class="govuk-visually-hidden"> method of {{ data['pollutantData'] }}</span></a>
+              {% endif %}
+            </dd>
+          </div>
+        {% endif %}
+        {% if ( data["wasteData2"] == "measurement") %}
+          {% if ( data["wasteMethod2"] == "M-INT") %}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                ISO or CEN designation
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ data['MINTDesignationWaste2'] }}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="select-method.html">Change<span class="govuk-visually-hidden"> the ISO or CEN designation</span></a>
+              </dd>
+            </div>
+          {% endif %}
+        {% endif %}
+        {% if ( data["wasteData2"] == "calculation") %}
+          {% if ( data["wasteMethodC2"] == "C-INT") %}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                ISO or CEN designation
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ data['CINTDesignationWaste2'] }}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="select-method.html">Change<span class="govuk-visually-hidden"> the ISO or CEN designation</span></a>
+              </dd>
+            </div>
+          {% endif %}
+        {% endif %}
+      </dl>
+        
+        <form class="form" action="../report?waste2Added=yes" method="post">
+          {{ govukButton({
+            text: "Confirm"
+          }) }}
+        </form>
+
+    </div>
+  </div>
+
+{% endblock %}

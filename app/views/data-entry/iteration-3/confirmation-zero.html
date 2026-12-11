@@ -1,0 +1,28 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Zero return submitted – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block containerStart %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="govuk-panel govuk-panel--confirmation">
+        <h1 class="govuk-panel__title">
+          Zero return submitted
+        </h1>
+      </div>
+      <p class="govuk-body">Your zero return has been sent to your regulator for review.</p>
+      <p class="govuk-body">They will contact you to let you know if it has been approved or rejected.</p>
+
+      <p><a href="facilities.html?CSSY=zero">Return to facilities</a></p>
+
+    </div>
+  </div>
+
+{% endblock %}
