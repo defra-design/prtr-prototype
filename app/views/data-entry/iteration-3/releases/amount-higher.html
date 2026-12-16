@@ -19,10 +19,10 @@
       <h1 class="govuk-heading-xl">
         The total amount is significantly higher than your last report
       </h1>
-      <p>In your last report, you said the total amount of {{ data['pollutant'] }} released to {{ data['releaseMedium'] }} was 100kg.</p>
-      <p>This year, you've entered {{ data['pollutantAmount'] | formatNumber }}kg.</p>
+      <p>In your last report you said the total amount of {{ data['pollutant'] }} released to {{ data['releaseMedium'] }} was 100kg.</p>
+      <p>This year you've entered {{ data['pollutantAmount'] | formatNumber }}kg.</p>
 
-      <form class="form" action="/higher-amount" method="post">
+      <form class="form" action="/higher-amountI3" method="post">
         {% set higherReason %}
           {{ govukTextarea({
             id: "reason-higher",

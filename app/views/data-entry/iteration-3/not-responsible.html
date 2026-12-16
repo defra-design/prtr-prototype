@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Contact your regulator if you're not responsible for this facility – {{ serviceName }} – GOV.UK Prototype Kit
+  If you are not responsible for this facility – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -12,15 +12,16 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
       <h1 class="govuk-heading-xl">
-        Contact your regulator if you're not responsible for this facility
+        If you are not responsible for this facility
       </h1>
 
-      <p>If someone else needs to submit the report for this facility, you can forward them the unique link your regulator sent you.</p>
-      <p>You must also contact your regulator to tell them that you are not responsible for reporting.</p>
+      <p>If you are not responsible for reporting PRTR data for this facility, you must inform your regulator.</p>
+      <p>Your regulator is the person or team who sent you the email with the link to this service.</p>
       <h2 class="govuk-heading-l">What happens next</h2>
-      <p>Your regulator will confirm who is responsible for reporting for this facility and ask Defra to updtes its records.</p>
-      <p>Once Defra has made the correction, your regulator will contact you to confirm that you do not have to submit a report for this facility.</p>
+      <p>Your regulator will review their records for this facility and update them if needed.</p>
+      <p><a href="start">Go back</a></p>
 
 
     </div>

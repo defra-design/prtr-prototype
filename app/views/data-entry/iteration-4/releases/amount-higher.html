@@ -22,7 +22,7 @@
       <p>In your last report, you said the total amount of {{ data['pollutant'] }} released to {{ data['releaseMedium'] }} was 100kg.</p>
       <p>This year, you've entered {{ data['pollutantAmount'] | formatNumber }}kg.</p>
 
-      <form class="form" action="/higher-amount" method="post">
+      <form class="form" action="/higher-amountI4" method="post">
         {% set higherReason %}
           {{ govukTextarea({
             id: "reason-higher",

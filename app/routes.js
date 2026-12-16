@@ -5,14 +5,15 @@
 
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
-router.use('/data-entry/iteration-2', require('./views/data-entry/iteration-4/routing.js')());
-router.use('/data-entry/iteration-2', require('./views/data-entry/iteration-3/routing.js')());
-router.use('/data-entry/iteration-2', require('./views/data-entry/iteration-2/routing.js')());
-router.use('/data-entry/iteration-1', require('./views/data-entry/iteration-1/routing.js')());
 
+const dataEntry3Routes = require('./routes/data-iteration-3')
+const dataEntry4Routes = require('./routes/data-iteration-4')
 
-module.exports = router;
+// Register each version's routes
+dataEntry3Routes(router)
+dataEntry4Routes(router)
 
+module.exports = router
 
 // Logging session data  
   

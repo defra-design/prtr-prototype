@@ -9,23 +9,35 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
       <h1 class="govuk-heading-xl">
         Report industrial emissions
       </h1>
 
-      <p>You have been asked to report information for the UK Pollutant Release and Transfer Register (PRTR) for this facility:</p>
-
-      <div class="govuk-inset-text">
-        {{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}
-      </div>
+      <p>Use this service to report 2026 data for the UK Pollutant Release and Transfer Register (PRTR).</p>
+      <p>This report is for:</p>
+      <p>
+        <strong>{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</strong><br/>
+        Swansea Docks, Lockhead/Kings Dock<br/>
+        Celsa Swansea Scrap Yard<br/>
+        Swansea<br/>
+        SA1 1QR
+      </p>
       
 
-      {{ govukButton({
-        text: "Start report",
-        href: "zero-return",
-        isStartButton: true
-      }) }}
+      {% if ( data["CSSY"] == "inProgress") %}
+        {{ govukButton({
+          text: "Continue report",
+          href: "report",
+          isStartButton: true
+        }) }}
+      {% else %}
+        {{ govukButton({
+          text: "Start report",
+          href: "zero-return",
+          isStartButton: true
+        }) }}
+      {% endif %}
 
       <p><a href="not-responsible.html">I am not responsible for reporting for this facility</a></p>
 

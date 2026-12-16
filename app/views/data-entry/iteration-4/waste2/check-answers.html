@@ -67,14 +67,26 @@
               Transport company
             </dt>
             <dd class="govuk-summary-list__value">
-              Renova Miljo<br/>
-              AB Box 36<br/>
-              Gothenburg<br/>
-              40120<br/>
-              Sweden
+              {% if ( data["confimTransportCompany"] == "no" ) %}
+                {{ data['transportcompanyName'] }}<br/>
+                {{ data['transportaddressLine1'] }}<br/>
+                {{ data['transportaddressTown'] }}<br/>
+                {{ data['transportaddressPostcode'] }}<br/>
+                {{ data['transportaddressCountry'] }}
+              {% else %}
+                Renova Miljo<br/>
+                AB Box 36<br/>
+                Gothenburg<br/>
+                40120<br/>
+                Sweden
+              {% endif %}
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="transport-company-confirm.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
+              {% if ( data["confimTransportCompany"] == "no" ) %}
+                <a class="govuk-link" href="transport-company-address.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
+              {% else %}
+                <a class="govuk-link" href="transport-company-confirm.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
+              {% endif %}
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -82,13 +94,24 @@
               Transfer site
             </dt>
             <dd class="govuk-summary-list__value">
-              Marieholmsgatan<br/>
-              Gothenburg<br/>
-              415 20<br/>
-              Sweden
+              {% if ( data["confimTransportCompany"] == "no" ) or ( data["confimSite"] == "no" ) %}
+                {{ data['siteaddressLine1'] }}<br/>
+                {{ data['siteaddressTown'] }}<br/>
+                {{ data['siteaddressPostcode'] }}<br/>
+                {{ data['siteaddressCountry'] }}
+              {% else %}
+                Marieholmsgatan<br/>
+                Gothenburg<br/>
+                415 20<br/>
+                Sweden
+              {% endif %}
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="overseas-site-confirm.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
+              {% if ( data["confimTransportCompany"] == "no" ) or ( data["confimSite"] == "no" ) %}
+                <a class="govuk-link" href="overseas-site-address.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
+              {% else %}
+                <a class="govuk-link" href="overseas-site-confirm.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
+              {% endif %}
             </dd>
           </div>
         {% endif %}
@@ -191,7 +214,7 @@
           </div>
         {% endif %}
         {% if ( data["wasteData2"] == "measurement") %}
-          {% if ( data["wasteMethod2"] == "M-INT") %}
+          {% if ( data["wasteMethod2"] == "International ISO or CEN standard (INT)") %}
             <div class="govuk-summary-list__row">
               <dt class="govuk-summary-list__key">
                 ISO or CEN designation
@@ -206,7 +229,7 @@
           {% endif %}
         {% endif %}
         {% if ( data["wasteData2"] == "calculation") %}
-          {% if ( data["wasteMethodC2"] == "C-INT") %}
+          {% if ( data["wasteMethodC2"] == "International ISO or CEN standard (INT)") %}
             <div class="govuk-summary-list__row">
               <dt class="govuk-summary-list__key">
                 ISO or CEN designation

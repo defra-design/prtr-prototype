@@ -342,7 +342,12 @@
       {% call govukDetails({
         summaryText: "No data to report"
       }) %}
-        If the facility has no pollutant releases, pollutant transfers to wastewater or off-site waste transfers to report, contact your regulator to submt a zero return.
+        <p>Contact your regulator if this facility has no PRTR data to report and you need to submit a zero return. This means there were no:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>pollutant releases</li>
+          <li>pollutant transfers to wastewater</li>
+          <li>off-site waste transfers</li>
+        </ul>
       {% endcall %}
 
       <div class="govuk-button-group">
@@ -351,7 +356,7 @@
           href: "submit"
         }) }}
 
-        <a class="govuk-link" href="facilities?CSSY=inProgress">Save and come back later</a>
+        <a class="govuk-link" href="start?CSSY=inProgress">Save and come back later</a>
       </div>
     </div>
   </div>

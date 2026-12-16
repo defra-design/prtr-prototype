@@ -39,7 +39,7 @@
             <li>waste transfers</li>
           {% endif %}
         </ul> -->
-        <form class="form" action="/submit-return" method="post">
+        <form class="form" action="/submit-returnI4" method="post">
           {{ govukRadios({
             name: "submitReport",
             fieldset: {
@@ -68,7 +68,7 @@
             {{ govukButton({
               text: "Continue"
             }) }}
-            <a class="govuk-link" href="../report.html">Cancel</a>
+            <a class="govuk-link" href="report.html">Cancel</a>
           </div>
         </form>
       {% endif %}

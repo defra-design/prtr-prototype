@@ -82,11 +82,7 @@
               {% endif %}
             </dd>
             <dd class="govuk-summary-list__actions">
-              {% if ( data["confimTransportCompany"] == "no" ) %}
-                <a class="govuk-link" href="transport-company-address.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
-              {% else %}
-                <a class="govuk-link" href="transport-company-confirm.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
-              {% endif %}
+              <a class="govuk-link" href="transport-company-address.html">Change<span class="govuk-visually-hidden"> the transport company used</span></a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -107,11 +103,7 @@
               {% endif %}
             </dd>
             <dd class="govuk-summary-list__actions">
-              {% if ( data["confimTransportCompany"] == "no" ) or ( data["confimSite"] == "no" ) %}
-                <a class="govuk-link" href="overseas-site-address.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
-              {% else %}
-                <a class="govuk-link" href="overseas-site-confirm.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
-              {% endif %}
+              <a class="govuk-link" href="overseas-site-address.html">Change<span class="govuk-visually-hidden"> the site the waste went to</span></a>
             </dd>
           </div>
         {% endif %}
@@ -271,7 +263,7 @@
           </div>
         {% endif %}
         {% if ( data["wasteData"] == "measurement") %}
-          {% if ( data["wasteMethod"] == "M-INT") %}
+          {% if ( data["wasteMethod"] == "International ISO or CEN standard (INT)") %}
             <div class="govuk-summary-list__row">
               <dt class="govuk-summary-list__key">
                 ISO or CEN designation
@@ -286,7 +278,7 @@
           {% endif %}
         {% endif %}
         {% if ( data["wasteData"] == "calculation") %}
-          {% if ( data["wasteMethodC"] == "C-INT") %}
+          {% if ( data["wasteMethodC"] == "International ISO or CEN standard (INT)") %}
             <div class="govuk-summary-list__row">
               <dt class="govuk-summary-list__key">
                 ISO or CEN designation

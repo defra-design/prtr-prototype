@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Enter the address of the site the waste was transported to – {{ serviceName }} – GOV.UK Prototype Kit
+  What site the waste was transported to? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -20,13 +20,13 @@
         <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
         {% call govukFieldset({
           legend: {
-            text: "Enter the address of the site the waste was transported to",
+            text: "What site the waste was transported to?",
             classes: "govuk-fieldset__legend--xl",
             isPageHeading: true
           }
         }) %}
         <div id="contact-hint" class="govuk-hint">
-          This address must be outside the United Kingdom
+          Enter the address of the site the waste was transported to. The address must be outside the UK
         </div>
         {{ govukInput({
             label: {

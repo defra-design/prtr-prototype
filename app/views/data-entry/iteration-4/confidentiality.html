@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Do you need to request confidentiality on any of the PRTR data for this facility? – {{ serviceName }} – GOV.UK Prototype Kit
+  Do you need to request confidentiality on any of the data for this facility? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block containerStart %}
@@ -17,12 +17,12 @@
     <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-xl">{{ data['facility-name'] or 'Celsa Swansea Scrap Yard' }}</span>
 
-      <form class="form" action="/confConfirm" method="post">
+      <form class="form" action="/confConfirmI4" method="post">
         {{ govukRadios({
           name: "confidential",
           fieldset: {
             legend: {
-              text: "Do you need to request confidentiality on any of the PRTR data for this facility?",
+              text: "Do you need to request confidentiality on any of the data for this facility?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--xl"
             }
