@@ -6,10 +6,14 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
+const dataEntry1Routes = require('./routes/data-iteration-1')
+const dataEntry2Routes = require('./routes/data-iteration-2')
 const dataEntry3Routes = require('./routes/data-iteration-3')
 const dataEntry4Routes = require('./routes/data-iteration-4')
 
 // Register each version's routes
+dataEntry1Routes(router)
+dataEntry2Routes(router)
 dataEntry3Routes(router)
 dataEntry4Routes(router)
 

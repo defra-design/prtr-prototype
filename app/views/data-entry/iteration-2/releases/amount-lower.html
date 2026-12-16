@@ -28,7 +28,7 @@
       </p>
       <p>This year, you've entered {{ data['pollutantAmount'] | formatNumber }}kg.</p>
 
-      <form class="form" action="/lower-amount" method="post">
+      <form class="form" action="/lower-amountI2" method="post">
         {% set lowerReason %}
           {{ govukTextarea({
             id: "reason-lower",

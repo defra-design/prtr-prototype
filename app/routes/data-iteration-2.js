@@ -1,23 +1,7 @@
-module.exports = () => {
-  const govukPrototypeKit = require('govuk-prototype-kit');
-  const subRouter = govukPrototypeKit.requests.setupRouter();
-
-  subRouter.use((req, res, next) => {
-    const originalRedirect = res.redirect;
-    res.redirect = function(url) {
-      if (url.startsWith('/') && !url.startsWith(req.baseUrl)) {
-        url = req.baseUrl + url;
-      }
-
-      return originalRedirect.call(this, url);
-    };
-
-    next();
-  });
-
+module.exports = function(router) {
 
 // Are you responsible for this facility?
-subRouter.post('/facilityConfirm', function(request, response) {
+router.post('/facilityConfirmI2', function(request, response) {
 
 	var confirmYourFacility = request.session.data['confirmReporting']
 	if (confirmYourFacility == "yes"){
@@ -28,7 +12,7 @@ subRouter.post('/facilityConfirm', function(request, response) {
 })
 
 // Zero return?
-subRouter.post('/zeroConfirm', function(request, response) {
+router.post('/zeroConfirmI2', function(request, response) {
 
 	var confirmZero = request.session.data['zeroReturn']
 	if (confirmZero == "no"){
@@ -39,7 +23,7 @@ subRouter.post('/zeroConfirm', function(request, response) {
 })
 
 // Confirm a zero return
-subRouter.post('/zeroDecision', function(request, response) {
+router.post('/zeroDecisionI2', function(request, response) {
 
 	var confirmAZero = request.session.data['zeroConfirmIt']
 	if (confirmAZero == "No"){
@@ -50,7 +34,7 @@ subRouter.post('/zeroDecision', function(request, response) {
 })
 
 // Below threshold redirect in pollutant releases journey
-subRouter.post('/below-threshold', function(request, response) {
+router.post('/below-thresholdI2', function(request, response) {
 
 	var belowCorrect = request.session.data['belowThreshold']
 	if (belowCorrect == "correct"){
@@ -61,7 +45,7 @@ subRouter.post('/below-threshold', function(request, response) {
 })
 
 // Accidental routing in pollutant releases journey
-subRouter.post('/accidentalRelease1', function(request, response) {
+router.post('/accidentalReleaseI2', function(request, response) {
 
 	var wasAccidental = request.session.data['accidentalRelease']
 	if (wasAccidental == "Yes"){
@@ -71,7 +55,7 @@ subRouter.post('/accidentalRelease1', function(request, response) {
 	}
 })
 
-subRouter.post('/accidentalRelease2', function(request, response) {
+router.post('/accidentalReleaseI22', function(request, response) {
 
 	var wasAccidental2 = request.session.data['accidentalRelease2']
 	if (wasAccidental2 == "Yes"){
@@ -82,7 +66,7 @@ subRouter.post('/accidentalRelease2', function(request, response) {
 })
 
 // Significantly lower redirect in pollutant releases journey
-subRouter.post('/lower-amount', function(request, response) {
+router.post('/lower-amountI2', function(request, response) {
 
 	var lower = request.session.data['lowerAmount']
 	if (lower == "correct"){
@@ -93,7 +77,7 @@ subRouter.post('/lower-amount', function(request, response) {
 })
 
 // Significantly higher redirect in pollutant releases journey
-subRouter.post('/higher-amount', function(request, response) {
+router.post('/higher-amountI2', function(request, response) {
 
 	var higher = request.session.data['higherAmount']
 	if (higher == "correct"){
@@ -106,7 +90,7 @@ subRouter.post('/higher-amount', function(request, response) {
 
 
 // Data method in pollutant releases journey
-subRouter.post('/select-method-release', function(request, response) {
+router.post('/select-method-releaseI2', function(request, response) {
 
 	var dataRelease = request.session.data['pollutantData']
 	if (dataRelease == "measurement"){
@@ -118,7 +102,7 @@ subRouter.post('/select-method-release', function(request, response) {
 	}
 })
 
-subRouter.post('/select-method-release2', function(request, response) {
+router.post('/select-method-releaseI22', function(request, response) {
 
 	var dataRelease2 = request.session.data['pollutantData2']
 	if (dataRelease2 == "measurement"){
@@ -131,7 +115,7 @@ subRouter.post('/select-method-release2', function(request, response) {
 })
 
 // Accidental routing in pollutant transfers journey
-subRouter.post('/accidentalTransfer1', function(request, response) {
+router.post('/accidentalTransferI2', function(request, response) {
 
 	var wasAccidentalTrans = request.session.data['accidentalTransfer']
 	if (wasAccidentalTrans == "Yes"){
@@ -141,7 +125,7 @@ subRouter.post('/accidentalTransfer1', function(request, response) {
 	}
 })
 
-subRouter.post('/accidentalTransfer2', function(request, response) {
+router.post('/accidentalTransferI22', function(request, response) {
 
 	var wasAccidentalTrans2 = request.session.data['accidentalTransfer2']
 	if (wasAccidentalTrans2 == "Yes"){
@@ -152,7 +136,7 @@ subRouter.post('/accidentalTransfer2', function(request, response) {
 })
 
 // Significantly higher redirect in pollutant transfers journey
-subRouter.post('/higher-amount-transfer', function(request, response) {
+router.post('/higher-amount-transferI2', function(request, response) {
 
 	var higherTrans = request.session.data['higherAmountTrans']
 	if (higherTrans == "correct"){
@@ -163,7 +147,7 @@ subRouter.post('/higher-amount-transfer', function(request, response) {
 })
 
 // Significantly higher redirect in pollutant transfers journey
-subRouter.post('/lower-amount-transfer', function(request, response) {
+router.post('/lower-amount-transferI2', function(request, response) {
 
 	var lowerTrans = request.session.data['lowerAmountTrans']
 	if (lowerTrans == "correct"){
@@ -174,7 +158,7 @@ subRouter.post('/lower-amount-transfer', function(request, response) {
 })
 
 // Data method in pollutant transfers journey
-subRouter.post('/select-method-transfer', function(request, response) {
+router.post('/select-method-transferI2', function(request, response) {
 
 	var dataTransfer = request.session.data['pollutantTransferData']
 	if (dataTransfer == "measurement"){
@@ -186,7 +170,7 @@ subRouter.post('/select-method-transfer', function(request, response) {
 	}
 })
 
-subRouter.post('/select-method-transfer2', function(request, response) {
+router.post('/select-method-transferI22', function(request, response) {
 
 	var dataTransfer2 = request.session.data['pollutantTransferData2']
 	if (dataTransfer2 == "measurement"){
@@ -199,7 +183,7 @@ subRouter.post('/select-method-transfer2', function(request, response) {
 })
 
 // Waste type haz/nonhaz in waste transfer journey
-subRouter.post('/waste-type', function(request, response) {
+router.post('/waste-typeI2', function(request, response) {
 
 	var dataWasteType = request.session.data['wasteType']
 	if (dataWasteType == "Hazardous"){
@@ -209,7 +193,7 @@ subRouter.post('/waste-type', function(request, response) {
 	}
 })
 
-subRouter.post('/waste-type2', function(request, response) {
+router.post('/waste-typeI22', function(request, response) {
 
 	var dataWasteType2 = request.session.data['wasteType2']
 	if (dataWasteType2 == "Hazardous"){
@@ -220,7 +204,7 @@ subRouter.post('/waste-type2', function(request, response) {
 })
 
 // Hazardous within or outside UK in waste transfer journey
-subRouter.post('/waste-movement', function(request, response) {
+router.post('/waste-movementI2', function(request, response) {
 
 	var dataWasteMove = request.session.data['wasteMovement']
 	if (dataWasteMove == "inUK"){
@@ -230,7 +214,7 @@ subRouter.post('/waste-movement', function(request, response) {
 	}
 })
 
-subRouter.post('/waste-movement2', function(request, response) {
+router.post('/waste-movementI22', function(request, response) {
 
 	var dataWasteMove2 = request.session.data['wasteMovement2']
 	if (dataWasteMove2 == "inUK"){
@@ -241,7 +225,7 @@ subRouter.post('/waste-movement2', function(request, response) {
 })
 
 // Confirm transport company (1 option) in overseas hazardous waste transfer journey
-subRouter.post('/confirm-transport-company', function(request, response) {
+router.post('/confirm-transport-companyI2', function(request, response) {
 
 	var confirmTransport = request.session.data['confimTransportCompany']
 	if (confirmTransport == "confirm"){
@@ -251,7 +235,7 @@ subRouter.post('/confirm-transport-company', function(request, response) {
 	}
 })
 
-subRouter.post('/confirm-transport-company2', function(request, response) {
+router.post('/confirm-transport-companyI22', function(request, response) {
 
 	var confirmTransport2 = request.session.data['confimTransportCompany2']
 	if (confirmTransport2 == "confirm"){
@@ -262,7 +246,7 @@ subRouter.post('/confirm-transport-company2', function(request, response) {
 })
 
 // Confirm dump site (linked to transport selected) in overseas hazardous waste transfer journey
-subRouter.post('/confirm-dump-site', function(request, response) {
+router.post('/confirm-dump-siteI2', function(request, response) {
 
 	var confirmDumpSite = request.session.data['confimSite']
 	if (confirmDumpSite == "confirm"){
@@ -272,7 +256,7 @@ subRouter.post('/confirm-dump-site', function(request, response) {
 	}
 })
 
-subRouter.post('/confirm-dump-site2', function(request, response) {
+router.post('/confirm-dump-siteI22', function(request, response) {
 
 	var confirmDumpSite2 = request.session.data['confimSite2']
 	if (confirmDumpSite2 == "confirm"){
@@ -283,7 +267,7 @@ subRouter.post('/confirm-dump-site2', function(request, response) {
 })
 
 // Significantly lower redirect in waste journey
-subRouter.post('/lower-amount-waste', function(request, response) {
+router.post('/lower-amount-wasteI2', function(request, response) {
 
 	var lowerWaste = request.session.data['lowerAmountWaste']
 	if (lowerWaste == "correct"){
@@ -294,7 +278,7 @@ subRouter.post('/lower-amount-waste', function(request, response) {
 })
 
 // Significantly higher redirect in waste journey
-subRouter.post('/higher-amount-waste', function(request, response) {
+router.post('/higher-amount-wasteI2', function(request, response) {
 
 	var higherWaste = request.session.data['higherAmountWaste']
 	if (higherWaste == "correct"){
@@ -305,7 +289,7 @@ subRouter.post('/higher-amount-waste', function(request, response) {
 })
 
 // Data method in waste transfer journey
-subRouter.post('/select-method-waste', function(request, response) {
+router.post('/select-method-wasteI2', function(request, response) {
 
 	var dataWasteTransfer = request.session.data['wasteData']
 	if (dataWasteTransfer == "measurement"){
@@ -317,7 +301,7 @@ subRouter.post('/select-method-waste', function(request, response) {
 	}
 })
 
-subRouter.post('/select-method-waste2', function(request, response) {
+router.post('/select-method-wasteI22', function(request, response) {
 
 	var dataWasteTransfer2 = request.session.data['wasteData2']
 	if (dataWasteTransfer2 == "measurement"){
@@ -330,7 +314,7 @@ subRouter.post('/select-method-waste2', function(request, response) {
 })
 
 // Requesting confidentiality
-subRouter.post('/request-confidentiality', function(request, response) {
+router.post('/request-confidentialityI2', function(request, response) {
 
 	var requestingConf = request.session.data['requestConf']
 	if (requestingConf == "Yes"){
@@ -341,7 +325,7 @@ subRouter.post('/request-confidentiality', function(request, response) {
 })
 
 // Submit return
-subRouter.post('/submit-return', function(request, response) {
+router.post('/submit-returnI2', function(request, response) {
 
 	var submitReturn = request.session.data['submitReport']
 	if (submitReturn == "Yes"){
@@ -351,5 +335,4 @@ subRouter.post('/submit-return', function(request, response) {
 	}
 })
 
-  return subRouter;
-};
+}
